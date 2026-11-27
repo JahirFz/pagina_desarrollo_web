@@ -17,7 +17,7 @@ $baseUrl = htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
 <body>
     <?php require __DIR__ . '/../layouts/header.php'; ?>
     
-    <main class="contenedor">
+    <main id="contenido" class="contenedor">
         <h1>Confirmar pedido</h1>
         <p>Cliente: <?= htmlspecialchars($usuario['nombre'], ENT_QUOTES, 'UTF-8') ?></p>
 

@@ -9,14 +9,14 @@ $baseUrl = htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catálogo | Papelería</title>
+    <title>Tienda | Papelería</title>
     <link rel="stylesheet" href="<?= $baseUrl ?>/assets/css/style.css">
 </head>
 <body>
     <?php require __DIR__ . '/../layouts/header.php'; ?>
 
-    <main class="contenedor">
-        <h2 class="titulo-seccion">Catálogo de productos</h2>
+    <main id="contenido" class="contenedor">
+        <h2 class="titulo-seccion">Tienda</h2>
 
         <?php if ($error !== null): ?>
             <p class="mensaje-error">
@@ -57,6 +57,9 @@ $baseUrl = htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
                     data-nombre="<?= htmlspecialchars($producto['nombre'], ENT_QUOTES, 'UTF-8') ?>"
                     data-categoria="<?= htmlspecialchars($producto['categoria'], ENT_QUOTES, 'UTF-8') ?>"
                     >
+                        <?php if (!empty($producto['imagen'])): ?>
+                            <img class="foto-producto" src="<?= $baseUrl ?>/<?= htmlspecialchars($producto['imagen'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($producto['nombre'], ENT_QUOTES, 'UTF-8') ?>" width="400" height="300" loading="lazy" decoding="async">
+                        <?php endif; ?>
                         <h3><?= htmlspecialchars($producto['nombre'], ENT_QUOTES, 'UTF-8') ?></h3>
 
                         <p class="producto-categoria">

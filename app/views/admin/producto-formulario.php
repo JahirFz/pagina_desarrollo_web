@@ -16,7 +16,7 @@ $baseUrl = $baseUrl ?? htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
 <body>
     <?php require __DIR__ . '/../layouts/header.php'; ?>
     
-    <main class="contenedor">
+    <main id="contenido" class="contenedor pagina-producto">
         <h1><?= !empty($formulario['id_producto']) ? 'Editar producto' : 'Agregar producto' ?></h1>
 
         <p><a href="<?= $baseUrl ?>/admin/productos">Volver a productos</a></p>
@@ -27,7 +27,7 @@ $baseUrl = $baseUrl ?? htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
             </p>
         <?php endif; ?>
 
-        <form method="post" action="<?= $baseUrl ?>/admin/productos/guardar">
+        <form method="post" enctype="multipart/form-data" action="<?= $baseUrl ?>/admin/productos/guardar">
             <input
                 type="hidden"
                 name="csrf_token"
@@ -71,6 +71,13 @@ $baseUrl = $baseUrl ?? htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
                 ENT_QUOTES,
                 'UTF-8'
             ) ?></textarea>
+
+            <label for="foto">Foto del producto (opcional)</label>
+            <?php if (!empty($formulario['imagen'])): ?>
+                <img class="foto-producto foto-producto--previa" src="<?= $baseUrl ?>/<?= htmlspecialchars($formulario['imagen'], ENT_QUOTES, 'UTF-8') ?>" alt="Foto actual del producto" width="240" height="180">
+            <?php endif; ?>
+            <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="foto-ayuda">
+            <p id="foto-ayuda">JPG, PNG o WebP, máximo 2 MB y 6000 × 6000 píxeles. Si no seleccionas otra foto, se conserva la actual.</p>
 
             <label for="precio">Precio</label>
             <input

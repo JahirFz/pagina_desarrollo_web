@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../core/Database.php';
 require_once __DIR__ . '/../core/Request.php';
+require_once __DIR__ . '/../core/FotoProducto.php';
 require_once __DIR__ . '/../models/Producto.php';
 
 class AdminProductoController
@@ -141,10 +142,18 @@ class AdminProductoController
             return;
         }
 
+        $fotoNueva = null;
         try {
             $modelo = new Producto(Database::connect());
+            $anterior = $id === null ? null : $modelo->obtenerPorId($id);
+            if ($id !== null && !$anterior) {
+                throw new InvalidArgumentException('El producto no existe.');
+            }
+            $formulario['imagen'] = $anterior['imagen'] ?? null;
+            $fotoNueva = FotoProducto::guardar($_FILES['foto'] ?? null);
 
             $datos = [
+                'imagen' => $fotoNueva ?? ($anterior['imagen'] ?? null),
                 'id_categoria' => $idCategoria,
                 'nombre' => $formulario['nombre'],
                 'descripcion' => $formulario['descripcion'],
@@ -166,14 +175,20 @@ class AdminProductoController
                 $_SESSION['mensaje_producto'] = 'Producto actualizado.';
             }
 
+            if ($fotoNueva !== null) {
+                FotoProducto::eliminar($anterior['imagen'] ?? null);
+            }
             header('Location: ' . BASE_URL . '/admin/productos');
             exit;
         } catch (Throwable $e) {
+            FotoProducto::eliminar($fotoNueva);
             error_log($e->getMessage());
 
             $this->mostrarFormulario(
                 $formulario,
-                'No se pudo guardar el producto. Revisa sus datos y categoría.'
+                $e instanceof InvalidArgumentException
+                    ? $e->getMessage()
+                    : 'No se pudo guardar el producto. Revisa sus datos y categoría. Si seleccionaste una foto, vuelve a seleccionarla.'
             );
         }
     }

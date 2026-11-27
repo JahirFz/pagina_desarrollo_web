@@ -1,0 +1,45 @@
+/* Presentation only: the storefront's two screen composition. */
+.home-page{--gut:80px;--nav:88px;--bg:#fff;--ink:#142c4b;--accent:#125bd5;--action:#125bd5;--t-h2:64px;--r-btn:8px;background:#fff}
+.home-page .wrap{width:min(calc(100% - 2 * var(--gut)),1280px);margin-inline:auto}
+.home-page .encabezado{position:fixed;inset:0 0 auto;z-index:10;min-height:var(--nav);padding:16px 0;background:#fff}
+.home-page .encabezado>.wrap{flex-direction:row;align-items:center;gap:24px}
+.home-page .skip-link{left:0}
+.home-page .hero{display:block;height:100svh;min-height:0;padding:120px 0 64px}
+.home-page .hero>.wrap{height:100%}
+.home-page .hero__in{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:32px}
+.home-page .hero-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.home-page .hero h1{grid-column:span 7;font-size:60px;line-height:1.04;max-width:none;margin:0;letter-spacing:-.025em;font-weight:500}
+.home-page .hero-copy p{font-size:18px;line-height:1.5;margin:0 0 16px;max-width:45ch}
+.home-page .hero-copy .hero-fact{font-size:16px;color:var(--p-ink)}
+.home-page .hero__stage{min-height:0;overflow:hidden}
+.home-page .hero__stage img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 53%}
+.home-page .closing{height:100svh;padding:120px 0 72px;background:#125bd5;color:#fff;--bg:#125bd5;--ink:#fff;--accent:#fff;--t-h2:64px}
+.home-page .closing>.wrap{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.home-page .closing h2{font-family:var(--font-display);font-size:40px;font-weight:500;line-height:1.15;margin:0 0 32px;max-width:30ch}
+.home-page .closing .mo-wh__text{font-size:64px;line-height:1.12;max-width:28ch;margin:0 0 32px}
+.home-page .closing .boton{background:#fff;color:#125bd5}
+.home-page .closing .boton:hover{background:#eaf2ff}
+.home-page .closing a{color:#fff}
+.home-page .closing a:focus-visible{outline-color:#fff}
+.home-page .footer-directory{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.home-page .footer-name{font-family:var(--font-display);font-size:24px;margin:0}
+.home-page .footer-directory nav{display:flex;gap:24px;flex-wrap:wrap}
+.home-page .closing__links a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.home-page .footer-credit{margin-top:16px;font-size:13px}
+@media(min-width:701px) and (max-width:1100px){.home-page{--gut:48px;--nav:140px}.home-page .encabezado>.wrap{flex-direction:column;align-items:flex-start;gap:12px}.home-page .hero{padding-top:180px}.home-page .hero-head{grid-template-columns:1fr 1fr;gap:24px}.home-page .hero h1{font-size:48px}.home-page .closing .mo-wh__text{font-size:52px}.home-page .footer-directory{align-items:flex-start;flex-direction:column;gap:12px}}
+@media(max-width:700px){.home-page{--gut:24px;--nav:192px}.home-page .encabezado{padding:16px 0}.home-page .encabezado>.wrap{flex-direction:column;align-items:flex-start;gap:12px}.home-page .hero{height:100svh;min-height:800px;padding:216px 0 24px}.home-page .hero>.wrap{gap:24px}.home-page .hero-head{display:block}.home-page .hero h1{font-size:38px;max-width:14ch;margin-bottom:16px}.home-page .hero-copy p{font-size:16px;line-height:1.5;margin-bottom:12px}.home-page .hero .boton{width:100%;justify-content:space-between;margin-top:4px}.home-page .closing{height:auto;min-height:100svh;padding:96px 0 48px}.home-page .closing>.wrap{height:auto;min-height:calc(100svh - 144px);gap:40px}.home-page .closing h2{font-size:30px;margin-bottom:24px}.home-page .closing .mo-wh__text{font-size:38px;line-height:1.16;margin-bottom:24px}.home-page .closing .boton{width:100%;justify-content:space-between}.home-page .footer-directory{flex-direction:column;align-items:flex-start;gap:16px}.home-page .footer-directory nav{gap:8px 24px}}
+@media(prefers-reduced-motion:reduce){.home-page .hero *{animation:none!important;transition:none!important}}
+
+.home-page .hero-copy{grid-column:span 5}
+.home-page .hero__stage picture{display:block;width:100%;height:100%}
+.home-page .nav-principal a[href$="/registro"]{border-color:transparent}
+@media(min-width:701px) and (max-width:1100px){.home-page .hero-head{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@media(max-width:700px){.home-page .hero__in{gap:24px}.home-page .hero h1{font-size:34px;max-width:none}}
+
+@media(max-width:700px){
+ .home-page{--nav:76px}
+ .home-page .encabezado>.wrap{flex-direction:row;align-items:center;gap:12px}
+ .home-page .marca{font-size:20px}
+ .home-page .hero{padding-top:112px;min-height:640px}
+ .home-page .menu-toggle{min-height:44px}
+}

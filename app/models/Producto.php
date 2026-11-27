@@ -113,9 +113,9 @@ class Producto
 
             $insertar = $this->conexion->prepare("
                 INSERT INTO productos
-                    (id_categoria, nombre, descripcion, precio, existencias, activo)
+                    (id_categoria, nombre, descripcion, precio, existencias, activo, imagen)
                 VALUES
-                    (:id_categoria, :nombre, :descripcion, :precio, :existencias, 1)
+                    (:id_categoria, :nombre, :descripcion, :precio, :existencias, 1, :imagen)
             ");
 
             $insertar->execute([
@@ -124,6 +124,7 @@ class Producto
                 'descripcion' => $datos['descripcion'],
                 'precio' => $datos['precio'],
                 'existencias' => $datos['existencias'],
+                'imagen' => $datos['imagen'] ?? null,
             ]);
 
             $idProducto = (int) $this->conexion->lastInsertId();
@@ -163,7 +164,8 @@ class Producto
                 nombre = :nombre,
                 descripcion = :descripcion,
                 precio = :precio,
-                activo = :activo
+                activo = :activo,
+                imagen = :imagen
             WHERE id_producto = :id
         ";
 
@@ -174,6 +176,7 @@ class Producto
             'descripcion' => $datos['descripcion'],
             'precio' => $datos['precio'],
             'activo' => $datos['activo'],
+            'imagen' => $datos['imagen'] ?? null,
             'id' => $id,
         ]);
     }

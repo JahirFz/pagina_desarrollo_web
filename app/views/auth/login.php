@@ -14,7 +14,7 @@ $baseUrl = htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
 <body>
     <?php require __DIR__ . '/../layouts/header.php'; ?>
 
-    <main class="contenedor">
+    <main id="contenido" class="contenedor pagina-auth">
         <h1>Iniciar sesión</h1>
 
         <?php if ($error): ?>
@@ -38,7 +38,7 @@ $baseUrl = htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
         </form>
 
         <p>¿No tienes cuenta? <a href="<?= $baseUrl ?>/registro">Crear cuenta</a></p>
-        <p><a href="<?= $baseUrl ?>/catalogo">Volver al catálogo</a></p>
+        <p><a href="<?= $baseUrl ?>/catalogo">Volver a la tienda</a></p>
     </main>
     <script src="<?= $baseUrl ?>/assets/js/app.js" defer></script>
 </body>

@@ -16,7 +16,7 @@ $baseUrl = $baseUrl ?? htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
 
     <?php require __DIR__ . '/../layouts/header.php'; ?>
 
-    <main class="contenedor">
+    <main id="contenido" class="contenedor">
         <h1>Pedido realizado correctamente</h1>
 
         <p>Número de pedido: <?= (int) $pedido['id_pedido'] ?></p>
@@ -34,7 +34,7 @@ $baseUrl = $baseUrl ?? htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
         <?php endforeach; ?>
 
         <h2>Total: $<?= number_format((float) $pedido['total'], 2) ?></h2>
-        <a href="<?= $baseUrl ?>/catalogo">Volver al catálogo</a>
+        <a href="<?= $baseUrl ?>/catalogo">Volver a la tienda</a>
     </main>
 </body>
 </html>
