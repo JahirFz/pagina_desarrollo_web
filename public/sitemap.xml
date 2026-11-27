@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Entorno local: sustituir el origen y la ruta al publicar en el dominio definitivo. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>http://localhost:8081/papeleria/public/</loc>
+    </url>
+    <url>
+        <loc>http://localhost:8081/papeleria/public/catalogo</loc>
+    </url>
+</urlset>

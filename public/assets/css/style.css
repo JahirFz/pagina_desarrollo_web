@@ -1,0 +1,120 @@
+:root {
+    --color-principal: #263b50;
+    --color-acento: #e88a22;
+    --color-fondo: #f5f6f7;
+    --color-superficie: #ffffff;
+    --color-texto: #202833;
+    --color-borde: #d9dee4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: system-ui, Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.encabezado {
+    padding: 1rem;
+    background: var(--color-principal);
+    color: white;
+}
+
+.encabezado h1 {
+    margin: 0 0 0.75rem;
+    font-size: 1.35rem;
+}
+
+.nav-principal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+}
+
+.nav-principal a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-principal a:hover,
+.nav-principal a:focus-visible {
+    text-decoration: underline;
+}
+
+.contenedor {
+    width: min(100% - 2rem, 72rem);
+    margin: 2rem auto;
+}
+
+.titulo-seccion {
+    margin-top: 0;
+    color: var(--color-principal);
+}
+
+.grid-productos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.tarjeta-producto {
+    padding: 1rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 0.75rem;
+    background: var(--color-superficie);
+}
+
+.tarjeta-producto h3 {
+    margin: 0 0 0.5rem;
+}
+
+.producto-categoria {
+    color: #526170;
+    font-size: 0.9rem;
+}
+
+.producto-precio {
+    color: var(--color-principal);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.estado-vacio,
+.mensaje-error {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: var(--color-superficie);
+}
+
+.mensaje-error {
+    border-left: 4px solid #b42318;
+}
+
+@media (min-width: 40rem) {
+    .encabezado {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 2rem;
+    }
+
+    .encabezado h1 {
+        margin: 0;
+    }
+
+    .grid-productos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 64rem) {
+    .grid-productos {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}

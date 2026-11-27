@@ -1,0 +1,129 @@
+<?php
+
+require_once __DIR__ . '/../core/Database.php';
+require_once __DIR__ . '/../core/Request.php';
+require_once __DIR__ . '/../models/Producto.php';
+
+class CarritoController
+{
+    public function agregar(): void
+    {
+        if (!$this->csrfValido()) {
+            $this->redirigir('La solicitud no es válida.');
+        }
+
+        $id = filter_var(
+            $_POST['id_producto'] ?? null,
+            FILTER_VALIDATE_INT
+        );
+
+        if (!$id || $id < 1) {
+            $this->redirigir('El producto indicado no es válido.');
+        }
+
+        try {
+            $modelo = new Producto(Database::connect());
+            $producto = $modelo->obtenerPorId($id);
+
+            if (
+                !$producto ||
+                (int) $producto['activo'] !== 1 ||
+                (int) $producto['categoria_activa'] !== 1 ||
+                (int) $producto['existencias'] < 1
+            ) {
+                $this->redirigir('El producto no está disponible.');
+            }
+
+            $cantidadActual = (int) ($_SESSION['carrito'][$id] ?? 0);
+
+            if ($cantidadActual + 1 > (int) $producto['existencias']) {
+                $this->redirigir('No hay más existencias de ese producto.');
+            }
+
+            $_SESSION['carrito'][$id] = $cantidadActual + 1;
+            $this->redirigir('Producto agregado al carrito.');
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            $this->redirigir('No se pudo agregar el producto.');
+        }
+    }
+
+    public function index(): void
+    {
+        $productosCarrito = [];
+        $total = 0;
+        $error = null;
+        $mensaje = $_SESSION['mensaje_carrito'] ?? null;
+        unset($_SESSION['mensaje_carrito']);
+
+        try {
+            $modelo = new Producto(Database::connect());
+
+            foreach ($_SESSION['carrito'] ?? [] as $id => $cantidad) {
+                $id = (int) $id;
+                $cantidad = (int) $cantidad;
+                $producto = $modelo->obtenerPorId($id);
+
+                if (
+                    !$producto ||
+                    (int) $producto['activo'] !== 1 ||
+                    (int) $producto['categoria_activa'] !== 1 ||
+                    (int) $producto['existencias'] < 1
+                ) {
+                    unset($_SESSION['carrito'][$id]);
+                    continue;
+                }
+
+                if ($cantidad > (int) $producto['existencias']) {
+                    $cantidad = (int) $producto['existencias'];
+                    $_SESSION['carrito'][$id] = $cantidad;
+                }
+
+                $subtotal = (float) $producto['precio'] * $cantidad;
+                $total += $subtotal;
+
+                $productosCarrito[] = [
+                    'producto' => $producto,
+                    'cantidad' => $cantidad,
+                    'subtotal' => $subtotal,
+                ];
+            }
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            $error = 'No se pudo cargar el carrito.';
+        }
+
+        $csrfToken = $_SESSION['csrf_token'] ?? '';
+        require __DIR__ . '/../views/carrito/index.php';
+    }
+
+    public function eliminar(): void
+    {
+        if (!$this->csrfValido()) {
+            $this->redirigir('La solicitud no es válida.');
+        }
+
+        $id = filter_var(
+            $_POST['id_producto'] ?? null,
+            FILTER_VALIDATE_INT
+        );
+
+        if ($id) {
+            unset($_SESSION['carrito'][$id]);
+        }
+
+        $this->redirigir('Producto eliminado del carrito.');
+    }
+
+    private function csrfValido(): bool
+    {
+        return Request::csrfValido();
+    }
+
+    private function redirigir(string $mensaje): void
+    {
+        $_SESSION['mensaje_carrito'] = $mensaje;
+        header('Location: ' . BASE_URL . '/carrito');
+        exit;
+    }
+}

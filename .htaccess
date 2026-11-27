@@ -1,0 +1,10 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /papeleria/
+
+# Only public files and application routes may be requested over HTTP.
+RewriteRule ^(?:app|database|routes|tests)(?:/|$) - [F,END,NC]
+RewriteRule (^|/)\. - [F,END]
+RewriteRule ^$ public/ [R=302,L]
+RewriteRule ^public(?:/|$) - [L]
+RewriteRule ^(.*)$ public/$1 [R=302,L]

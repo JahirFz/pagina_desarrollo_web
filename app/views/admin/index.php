@@ -1,0 +1,46 @@
+<?php
+$usuario = $usuario ?? ['nombre' => 'Administrador'];
+$csrfToken = $csrfToken ?? '';
+$baseUrl = $baseUrl ?? htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel administrativo | Papelería</title>
+    <link rel="stylesheet" href="<?= $baseUrl ?>/assets/css/style.css">
+</head>
+<body>
+    <?php require __DIR__ . '/../layouts/header.php'; ?>
+    
+    <main class="contenedor">
+        <h1>Panel administrativo</h1>
+
+        <p>
+            Bienvenido,
+            <?= htmlspecialchars($usuario['nombre'], ENT_QUOTES, 'UTF-8') ?>.
+        </p>
+
+        <p>Desde aquí administrarás los productos y el inventario.</p>
+
+        <form method="post" action="<?= $baseUrl ?>/logout">
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>"
+            >
+            <p>
+                <a href="<?= $baseUrl ?>/admin/productos">Administrar productos</a>
+            </p>
+            <p>
+                <a href="<?= $baseUrl ?>/admin/productos/nuevo">Agregar producto</a>
+            </p>
+            <p>
+                <a href="<?= $baseUrl ?>/admin/inventario">Administrar inventario</a>
+            </p>
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    </main>
+</body>
+</html>

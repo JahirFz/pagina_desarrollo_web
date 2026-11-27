@@ -1,0 +1,20 @@
+# Configuracion para el entorno local actual.
+# Al publicar, sustituir localhost:8081 y ajustar las rutas al dominio definitivo.
+# El servidor debe servir este archivo en /robots.txt del dominio.
+User-agent: *
+Allow: /papeleria/public/
+Disallow: /papeleria/public/admin
+Disallow: /papeleria/public/carrito
+Disallow: /papeleria/public/checkout
+Disallow: /papeleria/public/pedido-confirmado
+Disallow: /papeleria/public/login
+Disallow: /papeleria/public/registro
+Disallow: /papeleria/public/logout
+Disallow: /papeleria/public/inicio
+Disallow: /papeleria/app/
+Disallow: /papeleria/database/
+Disallow: /papeleria/routes/
+Disallow: /papeleria/tests/
+Disallow: /papeleria/.git/
+
+Sitemap: http://localhost:8081/papeleria/public/sitemap.xml
