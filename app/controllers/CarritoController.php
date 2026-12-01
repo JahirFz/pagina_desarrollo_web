@@ -115,6 +115,31 @@ class CarritoController
         $this->redirigir('Producto eliminado del carrito.');
     }
 
+    public function disminuir(): void
+    {
+        if (!$this->csrfValido()) {
+            $this->redirigir('La solicitud no es válida.');
+        }
+
+        $id = filter_var(
+            $_POST['id_producto'] ?? null,
+            FILTER_VALIDATE_INT
+        );
+
+        if ($id && isset($_SESSION['carrito'][$id])) {
+            $cantidad = (int) $_SESSION['carrito'][$id] - 1;
+
+            if ($cantidad < 1) {
+                unset($_SESSION['carrito'][$id]);
+                $this->redirigir('Producto eliminado del carrito.');
+            }
+
+            $_SESSION['carrito'][$id] = $cantidad;
+        }
+
+        $this->redirigir('Cantidad actualizada.');
+    }
+
     private function csrfValido(): bool
     {
         return Request::csrfValido();

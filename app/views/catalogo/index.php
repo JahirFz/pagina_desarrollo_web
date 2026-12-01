@@ -1,104 +1,100 @@
 <?php
+require_once __DIR__ . '/../../core/Vista.php';
 $error = $error ?? null;
 $productos = $productos ?? [];
 $csrfToken = $csrfToken ?? '';
 $baseUrl = htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
+$categoriaSeleccionada = is_string($_GET['categoria'] ?? null) ? $_GET['categoria'] : '';
+$conteoCategorias = array_count_values(array_column($productos, 'categoria'));
+ksort($conteoCategorias);
 ?>
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-type="product" data-radius="soft" data-motion>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tienda | Papelería</title>
-    <link rel="stylesheet" href="<?= $baseUrl ?>/assets/css/style.css">
+    <title>Tienda | Papelería en línea</title>
+    <meta name="description" content="Cuadernos, lápices, colores y material escolar. Filtra por categoría y ordena por precio.">
+    <meta name="theme-color" content="#12306b">
+    <meta name="page-type" content="product">
+    <meta name="site-kind" content="other">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Figtree:wght@400..600&display=swap">
+    <link rel="stylesheet" href="<?= $baseUrl ?>/assets/css/style.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/style.css') ?>">
+    <link rel="stylesheet" href="<?= $baseUrl ?>/assets/design/motion/motion.css">
 </head>
 <body>
     <?php require __DIR__ . '/../layouts/header.php'; ?>
 
     <main id="contenido" class="contenedor">
-        <h2 class="titulo-seccion">Tienda</h2>
+        <nav class="migas" aria-label="Ruta de navegación">
+            <a href="<?= $baseUrl ?>/">Inicio</a><span aria-hidden="true">›</span><span>Tienda</span>
+        </nav>
 
         <?php if ($error !== null): ?>
-            <p class="mensaje-error">
-                <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
-            </p>
+            <h1>Tienda</h1>
+            <p class="mensaje-error"><?= Vista::e($error) ?></p>
         <?php elseif (empty($productos)): ?>
+            <h1>Tienda</h1>
             <p class="estado-vacio">No hay productos disponibles por el momento.</p>
         <?php else: ?>
-            <?php $categoriasCatalogo = array_unique(array_column($productos, 'categoria')); ?>
+            <div class="catalogo">
+                <aside class="panel filtros" aria-labelledby="titulo-filtros">
+                    <h2 id="titulo-filtros">Filtrar</h2>
+                    <fieldset>
+                        <legend>Categorías</legend>
+                        <label class="filtros__opcion">
+                            <input type="radio" name="categoria" value="" data-filtro-categoria
+                                <?= $categoriaSeleccionada === '' ? 'checked' : '' ?>>
+                            Todas
+                            <span class="filtros__contador"><?= count($productos) ?></span>
+                        </label>
+                        <?php foreach ($conteoCategorias as $categoria => $cantidad): ?>
+                            <label class="filtros__opcion">
+                                <input type="radio" name="categoria" value="<?= Vista::e($categoria) ?>" data-filtro-categoria
+                                    <?= $categoriaSeleccionada === $categoria ? 'checked' : '' ?>>
+                                <?= Vista::e($categoria) ?>
+                                <span class="filtros__contador"><?= $cantidad ?></span>
+                            </label>
+                        <?php endforeach; ?>
+                    </fieldset>
+                </aside>
 
-            <div class="filtros-catalogo">
-                <label for="busqueda-productos">Buscar producto</label>
-                <input
-                    id="busqueda-productos"
-                    type="search"
-                    data-busqueda-productos
-                    placeholder="Ej. cuaderno"
-                >
+                <section aria-labelledby="titulo-tienda">
+                    <h1 id="titulo-tienda" class="titulo-pagina" data-titulo-catalogo>
+                        <?= $categoriaSeleccionada !== '' ? Vista::e($categoriaSeleccionada) : 'Todos los productos' ?>
+                    </h1>
+                    <div class="barra-resultados">
+                        <p aria-live="polite"><strong data-total-resultados><?= count($productos) ?></strong> resultados</p>
+                        <div class="orden">
+                            <label for="orden-productos">Ordenar por</label>
+                            <select id="orden-productos" data-orden-productos>
+                                <option value="relevancia">Más relevantes</option>
+                                <option value="precio-asc">Menor precio</option>
+                                <option value="precio-desc">Mayor precio</option>
+                                <option value="nombre">Nombre (A-Z)</option>
+                            </select>
+                        </div>
+                    </div>
 
-                <label for="filtro-categoria">Filtrar por categoría</label>
-                <select id="filtro-categoria" data-filtro-categoria>
-                    <option value="">Todas las categorías</option>
-                    <?php foreach ($categoriasCatalogo as $categoria): ?>
-                        <option value="<?= htmlspecialchars($categoria, ENT_QUOTES, 'UTF-8') ?>">
-                            <?= htmlspecialchars($categoria, ENT_QUOTES, 'UTF-8') ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
+                    <div class="estado-vacio" data-sin-resultados hidden>
+                        <h2>No encontramos productos</h2>
+                        <p>Revisa la ortografía o prueba con otra categoría.</p>
+                    </div>
+
+                    <div class="grid-tienda" data-grid-productos>
+                        <?php foreach ($productos as $producto): ?>
+                            <?php require __DIR__ . '/../partials/producto-card.php'; ?>
+                        <?php endforeach; ?>
+                    </div>
+                </section>
             </div>
-
-            <p class="estado-vacio" data-sin-resultados hidden>
-                No se encontraron productos con esos filtros.
-            </p>
-            <section class="grid-productos">
-                <?php foreach ($productos as $producto): ?>
-                    <article class="tarjeta-producto"
-                    data-producto
-                    data-nombre="<?= htmlspecialchars($producto['nombre'], ENT_QUOTES, 'UTF-8') ?>"
-                    data-categoria="<?= htmlspecialchars($producto['categoria'], ENT_QUOTES, 'UTF-8') ?>"
-                    >
-                        <?php if (!empty($producto['imagen'])): ?>
-                            <img class="foto-producto" src="<?= $baseUrl ?>/<?= htmlspecialchars($producto['imagen'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($producto['nombre'], ENT_QUOTES, 'UTF-8') ?>" width="400" height="300" loading="lazy" decoding="async">
-                        <?php endif; ?>
-                        <h3><?= htmlspecialchars($producto['nombre'], ENT_QUOTES, 'UTF-8') ?></h3>
-
-                        <p class="producto-categoria">
-                            Categoría:
-                            <?= htmlspecialchars($producto['categoria'], ENT_QUOTES, 'UTF-8') ?>
-                        </p>
-
-                        <p>
-                            <?= htmlspecialchars(
-                                (string) ($producto['descripcion'] ?? ''),
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>
-                        </p>
-
-                        <p class="producto-precio">
-                            Precio: $<?= number_format((float) $producto['precio'], 2) ?>
-                        </p>
-
-                        <p>Existencias: <?= (int) $producto['existencias'] ?></p>
-
-                        <form method="post" action="<?= $baseUrl ?>/carrito/agregar">
-                            <input
-                                type="hidden"
-                                name="csrf_token"
-                                value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>"
-                            >
-                            <input
-                                type="hidden"
-                                name="id_producto"
-                                value="<?= (int) $producto['id_producto'] ?>"
-                            >
-                            <button type="submit">Agregar al carrito</button>
-                        </form>
-                    </article>
-                <?php endforeach; ?>
-            </section>
         <?php endif; ?>
     </main>
-    <script src="<?= $baseUrl ?>/assets/js/app.js" defer></script>
+
+    <?php require __DIR__ . '/../layouts/footer.php'; ?>
+    <script src="<?= $baseUrl ?>/assets/js/app.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/app.js') ?>" defer></script>
+    <script type="module" src="<?= $baseUrl ?>/assets/design/motion/motion.js"></script>
 </body>
 </html>

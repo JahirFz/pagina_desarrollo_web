@@ -13,6 +13,7 @@ $carritoController = new CarritoController();
 $router->get('/carrito', [$carritoController, 'index']);
 $router->post('/carrito/agregar', [$carritoController, 'agregar']);
 $router->post('/carrito/eliminar', [$carritoController, 'eliminar']);
+$router->post('/carrito/disminuir', [$carritoController, 'disminuir']);
 
 $authController = new AuthController();
 

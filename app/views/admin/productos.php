@@ -6,12 +6,18 @@ $error = $error ?? null;
 $baseUrl = $baseUrl ?? htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-type="product" data-radius="soft" data-motion>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Administrar productos | Papelería</title>
-    <link rel="stylesheet" href="<?= $baseUrl ?>/assets/css/style.css">
+    <meta name="page-type" content="product">
+    <meta name="site-kind" content="other">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Figtree:wght@400..600&display=swap">
+    <link rel="stylesheet" href="<?= $baseUrl ?>/assets/css/style.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/style.css') ?>">
+    <link rel="stylesheet" href="<?= $baseUrl ?>/assets/design/motion/motion.css">
 </head>
 <body>
     <?php require __DIR__ . '/../layouts/header.php'; ?>
@@ -74,5 +80,6 @@ $baseUrl = $baseUrl ?? htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
             </section>
         <?php endif; ?>
     </main>
+    <script type="module" src="<?= $baseUrl ?>/assets/design/motion/motion.js"></script>
 </body>
 </html>

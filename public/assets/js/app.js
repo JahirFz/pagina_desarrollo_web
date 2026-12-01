@@ -6,37 +6,75 @@
             .toLowerCase()
             .trim();
 
-    // Búsqueda y filtro del catálogo
-    const campoBusqueda = document.querySelector("[data-busqueda-productos]");
-    const filtroCategoria = document.querySelector("[data-filtro-categoria]");
-    const tarjetas = [...document.querySelectorAll("[data-producto]")];
-    const sinResultados = document.querySelector("[data-sin-resultados]");
+    // Búsqueda, filtro por categoría y orden del catálogo
+    const grid = document.querySelector("[data-grid-productos]");
 
-    const filtrarProductos = () => {
-        if (!campoBusqueda || !filtroCategoria) return;
+    if (grid) {
+        const campoBusqueda = document.querySelector("[data-busqueda-productos]");
+        const radiosCategoria = [...document.querySelectorAll("[data-filtro-categoria]")];
+        const orden = document.querySelector("[data-orden-productos]");
+        const tarjetas = [...grid.querySelectorAll("[data-producto]")];
+        const sinResultados = document.querySelector("[data-sin-resultados]");
+        const totalResultados = document.querySelector("[data-total-resultados]");
+        const titulo = document.querySelector("[data-titulo-catalogo]");
 
-        const texto = normalizar(campoBusqueda.value);
-        const categoria = normalizar(filtroCategoria.value);
-        let visibles = 0;
+        const categoriaActual = () =>
+            radiosCategoria.find((radio) => radio.checked)?.value || "";
 
-        tarjetas.forEach((tarjeta) => {
-            const nombre = normalizar(tarjeta.dataset.nombre || "");
-            const categoriaProducto = normalizar(tarjeta.dataset.categoria || "");
-            const coincide =
-                nombre.includes(texto) &&
-                (!categoria || categoriaProducto === categoria);
+        const filtrarProductos = () => {
+            const texto = normalizar(campoBusqueda?.value || "");
+            const categoria = normalizar(categoriaActual());
+            let visibles = 0;
 
-            tarjeta.hidden = !coincide;
-            if (coincide) visibles++;
+            tarjetas.forEach((tarjeta) => {
+                const nombre = normalizar(tarjeta.dataset.nombre || "");
+                const categoriaProducto = normalizar(tarjeta.dataset.categoria || "");
+                const coincide =
+                    nombre.includes(texto) &&
+                    (!categoria || categoriaProducto === categoria);
+
+                tarjeta.hidden = !coincide;
+                if (coincide) visibles++;
+            });
+
+            if (sinResultados) sinResultados.hidden = visibles > 0;
+            if (totalResultados) totalResultados.textContent = String(visibles);
+            if (titulo) {
+                const base = categoriaActual() || "Todos los productos";
+                titulo.textContent = texto ? `Resultados para “${campoBusqueda.value.trim()}”` : base;
+            }
+
+            // Mantener la URL en sintonía para poder compartir o recargar
+            const url = new URL(window.location.href);
+            campoBusqueda?.value.trim() ? url.searchParams.set("q", campoBusqueda.value.trim()) : url.searchParams.delete("q");
+            categoriaActual() ? url.searchParams.set("categoria", categoriaActual()) : url.searchParams.delete("categoria");
+            history.replaceState(null, "", url);
+        };
+
+        const ordenarProductos = () => {
+            const criterio = orden?.value || "relevancia";
+            const ordenadas = [...tarjetas].sort((a, b) => {
+                const precioA = parseFloat(a.dataset.precio) || 0;
+                const precioB = parseFloat(b.dataset.precio) || 0;
+                if (criterio === "precio-asc") return precioA - precioB;
+                if (criterio === "precio-desc") return precioB - precioA;
+                if (criterio === "nombre") return (a.dataset.nombre || "").localeCompare(b.dataset.nombre || "", "es");
+                return tarjetas.indexOf(a) - tarjetas.indexOf(b);
+            });
+            ordenadas.forEach((tarjeta) => grid.appendChild(tarjeta));
+        };
+
+        // En el catálogo, el buscador del encabezado filtra sin recargar
+        campoBusqueda?.form?.addEventListener("submit", (evento) => {
+            evento.preventDefault();
+            filtrarProductos();
         });
+        campoBusqueda?.addEventListener("input", filtrarProductos);
+        radiosCategoria.forEach((radio) => radio.addEventListener("change", filtrarProductos));
+        orden?.addEventListener("change", ordenarProductos);
 
-        if (sinResultados) {
-            sinResultados.hidden = visibles > 0;
-        }
-    };
-
-    campoBusqueda?.addEventListener("input", filtrarProductos);
-    filtroCategoria?.addEventListener("change", filtrarProductos);
+        filtrarProductos();
+    }
 
     // Confirmar que ambas contraseñas coincidan en el registro
     const formularioRegistro = document.querySelector("[data-formulario-registro]");
