@@ -453,3 +453,20 @@ body > main.pagina-auth { flex: 0 0 auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 [data-carrito-dinamico][aria-busy="true"] .compra { opacity: .6; transition: opacity 120ms var(--ease); }
+
+/* ---------- Animación de compra (GSAP: public/assets/js/compra.js) ---------- */
+.compra-overlay {
+  position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px;
+  background: rgb(255 255 255 / .9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.compra-overlay[hidden] { display: none; }
+.compra-overlay__caja { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.compra-anim { display: block; overflow: visible; }
+.compra-anim__pista { fill: none; stroke: #dcefe3; stroke-width: 6; }
+.compra-anim__fondo { fill: #e3f4ea; }
+.compra-anim__rueda { fill: none; stroke: #16a35a; stroke-width: 6; stroke-linecap: round; }
+.compra-anim__check { fill: none; stroke: #0f7d45; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.compra-overlay__texto {
+  margin: 0; font-family: var(--font-display); font-stretch: var(--display-stretch);
+  font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: var(--texto);
+}

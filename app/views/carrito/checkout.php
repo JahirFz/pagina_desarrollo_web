@@ -73,7 +73,7 @@ $inicial = mb_strtoupper(mb_substr(trim((string) $usuario['nombre']), 0, 1, 'UTF
                         <span>Total</span>
                         <?= Vista::precio((float) $total) ?>
                     </div>
-                    <form method="post" action="<?= $baseUrl ?>/checkout/confirmar">
+                    <form method="post" action="<?= $baseUrl ?>/checkout/confirmar" data-confirmar-pedido>
                         <input type="hidden" name="csrf_token" value="<?= Vista::e($csrfToken) ?>">
                         <button type="submit" class="btn btn--primary"<?= $error ? ' disabled' : '' ?>>Confirmar pedido</button>
                     </form>
@@ -83,7 +83,21 @@ $inicial = mb_strtoupper(mb_substr(trim((string) $usuario['nombre']), 0, 1, 'UTF
         <?php endif; ?>
     </main>
 
+    <div class="compra-overlay" data-compra-overlay hidden>
+        <div class="compra-overlay__caja" role="status" aria-live="assertive">
+            <svg class="compra-anim" viewBox="0 0 80 80" width="104" height="104" aria-hidden="true" focusable="false">
+                <circle class="compra-anim__pista" cx="40" cy="40" r="34"/>
+                <circle class="compra-anim__fondo" cx="40" cy="40" r="34"/>
+                <circle class="compra-anim__rueda" cx="40" cy="40" r="34"/>
+                <path class="compra-anim__check" d="M26 41.5l9.5 9.5L55 31.5"/>
+            </svg>
+            <p class="compra-overlay__texto" data-compra-texto>Procesando tu pedido…</p>
+        </div>
+    </div>
+
     <?php require __DIR__ . '/../layouts/footer.php'; ?>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="<?= $baseUrl ?>/assets/js/compra.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/compra.js') ?>" defer></script>
     <script type="module" src="<?= $baseUrl ?>/assets/design/motion/motion.js"></script>
 </body>
 </html>
