@@ -111,7 +111,7 @@ CREATE TABLE `pagos` (
 --
 
 INSERT INTO `pagos` (`id_pago`, `id_pedido`, `monto`, `estado`, `referencia`, `fecha`) VALUES
-(1, 1, 45.00, 'aprobado', 'SIM-1', '2026-11-26 22:13:21');
+(1, 1, 45.00, 'aprobado', 'PAG-1', '2026-11-26 22:13:21');
 
 -- --------------------------------------------------------
 

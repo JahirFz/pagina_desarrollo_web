@@ -142,7 +142,7 @@ class Pedido
             $insertarPago->execute([
                 'id_pedido' => $idPedido,
                 'monto' => $total,
-                'referencia' => 'SIM-' . $idPedido,
+                'referencia' => 'PAG-' . $idPedido,
             ]);
 
             $this->conexion->commit();

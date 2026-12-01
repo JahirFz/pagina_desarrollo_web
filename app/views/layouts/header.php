@@ -24,10 +24,13 @@ if (!$esAdmin) {
 <header class="tienda-header">
     <div class="wrap tienda-header__barra">
         <a class="marca" href="<?= $baseUrl ?>/<?= $esAdmin ? 'admin' : '' ?>">
-            <span class="marca__icono" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M10 8h5M10 12h5"/></svg>
-            </span>
-            <span class="marca__texto">Papelería<small>en línea</small></span>
+            <svg class="marca__logo" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
+                <rect width="40" height="40" rx="11" fill="#1a4be0"/>
+                <path d="M13 8h10.5L30 14.5V30a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z" fill="#fff"/>
+                <path d="M23.5 8v4.5a2 2 0 0 0 2 2H30z" fill="#b8c9ff"/>
+                <path d="M15.5 22.5h6.5" stroke="#1a4be0" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <span class="marca__texto">La Hoja en Blanco<small>Papelería</small></span>
         </a>
 
         <?php if (!$esAdmin): ?>
@@ -36,9 +39,7 @@ if (!$esAdmin) {
                 <input id="buscador-q" type="search" name="q" data-busqueda-productos
                        value="<?= Vista::e($busquedaActual) ?>"
                        placeholder="Buscar cuadernos, lápices, colores…" autocomplete="off">
-                <button type="submit" class="buscador__boton" aria-label="Buscar">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                </button>
+                <button type="submit" class="buscador__boton">Buscar</button>
             </form>
         <?php endif; ?>
 
@@ -62,12 +63,10 @@ if (!$esAdmin) {
             <?php endif; ?>
 
             <?php if (!$esAdmin): ?>
-                <a class="enlace-carrito" href="<?= $baseUrl ?>/carrito"
+                <a class="enlace-carrito" href="<?= $baseUrl ?>/carrito" data-enlace-carrito
                    aria-label="Carrito, <?= $cantidadCarrito ?> <?= $cantidadCarrito === 1 ? 'producto' : 'productos' ?>">
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3h2l2.4 12h11.2L21 7H6"/><circle cx="9" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
-                    <?php if ($cantidadCarrito > 0): ?>
-                        <span class="enlace-carrito__contador" aria-hidden="true"><?= $cantidadCarrito > 99 ? '99+' : $cantidadCarrito ?></span>
-                    <?php endif; ?>
+                    <span class="enlace-carrito__contador" data-contador-carrito aria-hidden="true"<?= $cantidadCarrito > 0 ? '' : ' hidden' ?>><?= $cantidadCarrito > 99 ? '99+' : $cantidadCarrito ?></span>
                 </a>
             <?php endif; ?>
         </nav>

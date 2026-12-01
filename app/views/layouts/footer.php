@@ -2,7 +2,7 @@
 <footer class="tienda-footer">
     <div class="wrap tienda-footer__grid">
         <div>
-            <p class="tienda-footer__marca">Papelería en línea</p>
+            <p class="tienda-footer__marca"><img src="<?= $baseUrl ?>/assets/img/logo.svg" width="32" height="32" alt="" aria-hidden="true">La Hoja en Blanco</p>
             <p>Útiles escolares, artículos de oficina y materiales para tus proyectos.</p>
         </div>
         <nav aria-label="Tienda">
@@ -17,7 +17,6 @@
         </nav>
     </div>
     <div class="wrap tienda-footer__legal">
-        <span>El pago en esta versión es simulado; no se realiza ningún cargo real.</span>
         <a href="<?= $baseUrl ?>/assets/img/creditos.html">Créditos de fotografía</a>
     </div>
 </footer>

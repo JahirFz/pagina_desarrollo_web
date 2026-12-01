@@ -13,7 +13,8 @@ $piezas = array_sum(array_column($productosCarrito, 'cantidad'));
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carrito | Papelería en línea</title>
+    <link rel="icon" href="<?= $baseUrl ?>/assets/img/logo.svg" type="image/svg+xml">
+    <title>Carrito | La Hoja en Blanco</title>
     <meta name="theme-color" content="#12306b">
     <meta name="page-type" content="product">
     <meta name="site-kind" content="other">
@@ -26,7 +27,7 @@ $piezas = array_sum(array_column($productosCarrito, 'cantidad'));
 <body>
     <?php require __DIR__ . '/../layouts/header.php'; ?>
 
-    <main id="contenido" class="contenedor">
+    <main id="contenido" class="contenedor" data-carrito-dinamico>
         <h1 class="titulo-pagina">
             Carrito
             <?php if ($piezas > 0): ?><small>(<?= $piezas ?> <?= $piezas === 1 ? 'producto' : 'productos' ?>)</small><?php endif; ?>
@@ -34,7 +35,6 @@ $piezas = array_sum(array_column($productosCarrito, 'cantidad'));
 
         <?php if ($mensaje): ?>
             <p class="aviso" role="status">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg>
                 <?= Vista::e($mensaje) ?>
             </p>
         <?php endif; ?>
@@ -43,9 +43,6 @@ $piezas = array_sum(array_column($productosCarrito, 'cantidad'));
             <p class="mensaje-error"><?= Vista::e($error) ?></p>
         <?php elseif (empty($productosCarrito)): ?>
             <div class="estado-vacio">
-                <span class="estado-vacio__icono" aria-hidden="true">
-                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 3h2l2.4 12h11.2L21 7H6"/><circle cx="9" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
-                </span>
                 <h2>Tu carrito está vacío</h2>
                 <p>Agrega cuadernos, lápices y más desde la tienda.</p>
                 <a class="boton btn btn--primary" href="<?= $baseUrl ?>/catalogo">Descubrir productos</a>
@@ -109,7 +106,7 @@ $piezas = array_sum(array_column($productosCarrito, 'cantidad'));
                         <span>Total</span>
                         <?= Vista::precio((float) $total) ?>
                     </div>
-                    <a class="boton boton--grande btn btn--primary" href="<?= $baseUrl ?>/checkout">Continuar compra</a>
+                    <a class="boton btn btn--primary" href="<?= $baseUrl ?>/checkout">Continuar compra</a>
                     <a class="resumen__seguir link" href="<?= $baseUrl ?>/catalogo">Seguir comprando</a>
                 </aside>
             </div>
@@ -117,6 +114,7 @@ $piezas = array_sum(array_column($productosCarrito, 'cantidad'));
     </main>
 
     <?php require __DIR__ . '/../layouts/footer.php'; ?>
+    <script src="<?= $baseUrl ?>/assets/js/app.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/app.js') ?>" defer></script>
     <script type="module" src="<?= $baseUrl ?>/assets/design/motion/motion.js"></script>
 </body>
 </html>

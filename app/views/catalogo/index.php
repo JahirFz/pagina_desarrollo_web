@@ -13,7 +13,8 @@ ksort($conteoCategorias);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tienda | Papelería en línea</title>
+    <link rel="icon" href="<?= $baseUrl ?>/assets/img/logo.svg" type="image/svg+xml">
+    <title>Tienda | La Hoja en Blanco</title>
     <meta name="description" content="Cuadernos, lápices, colores y material escolar. Filtra por categoría y ordena por precio.">
     <meta name="theme-color" content="#12306b">
     <meta name="page-type" content="product">

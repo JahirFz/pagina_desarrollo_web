@@ -7,21 +7,17 @@ $baseUrl = htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
 
 $conteoCategorias = array_count_values(array_column($productos, 'categoria'));
 $destacados = array_slice($productos, 0, 10);
-$iconosCategoria = [
-    '<path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6zM6 3v18M10 8h5M10 12h5"/>',
-    '<path d="m15 4 5 5L9 20H4v-5z"/><path d="m13 6 5 5"/>',
-    '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h2"/>',
-];
 ?>
 <!DOCTYPE html>
 <html lang="es" data-type="product" data-radius="soft" data-motion>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Papelería en línea | Útiles escolares y de oficina</title>
+    <link rel="icon" href="<?= $baseUrl ?>/assets/img/logo.svg" type="image/svg+xml">
+    <title>La Hoja en Blanco | Papelería: útiles escolares y de oficina</title>
     <meta name="description" content="Útiles escolares, artículos de oficina y materiales para tus proyectos. Elige tus productos, agrégalos al carrito y confirma tu pedido.">
     <meta name="theme-color" content="#12306b">
-    <meta property="og:title" content="Papelería en línea">
+    <meta property="og:title" content="La Hoja en Blanco · Papelería">
     <meta property="og:description" content="Útiles escolares, artículos de oficina y materiales para tus proyectos.">
     <meta property="og:image" content="<?= $baseUrl ?>/assets/img/photo-d184.jpg">
     <meta name="page-type" content="product">
@@ -40,9 +36,9 @@ $iconosCategoria = [
         <section class="banner hero" data-enter aria-labelledby="titulo-inicio">
             <div class="banner__texto">
                 <p class="banner__etiqueta">Regreso a clases</p>
-                <h1 id="titulo-inicio">Todo para tus cuadernos, tareas y proyectos</h1>
-                <p>Útiles escolares y artículos de oficina. Elige, agrega al carrito y confirma tu pedido en 3 pasos.</p>
-                <a class="boton btn btn--primary btn--xl" href="<?= $baseUrl ?>/catalogo">Ver todos los productos</a>
+                <h1 id="titulo-inicio">Útiles escolares y de oficina para tus clases</h1>
+                <p>Cuadernos, lápices y colores. Elige, agrega al carrito y confirma tu pedido en 3 pasos.</p>
+                <a class="boton btn btn--primary" href="<?= $baseUrl ?>/catalogo">Ver todos los productos</a>
             </div>
             <div class="banner__foto hero__media">
                 <picture>
@@ -59,12 +55,9 @@ $iconosCategoria = [
                     <h2 id="titulo-categorias">Compra por categoría</h2>
                 </div>
                 <div class="categorias-rapidas">
-                    <?php foreach ($categorias as $i => $categoria): ?>
+                    <?php foreach ($categorias as $categoria): ?>
                         <?php $total = $conteoCategorias[$categoria['nombre']] ?? 0; ?>
                         <a class="categoria-tile card" href="<?= $baseUrl ?>/catalogo?categoria=<?= rawurlencode($categoria['nombre']) ?>">
-                            <span class="categoria-tile__icono" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><?= $iconosCategoria[$i % count($iconosCategoria)] ?></svg>
-                            </span>
                             <span>
                                 <?= Vista::e($categoria['nombre']) ?>
                                 <small><?= $total ?> <?= $total === 1 ? 'producto' : 'productos' ?></small>
@@ -102,6 +95,7 @@ $iconosCategoria = [
     </main>
 
     <?php require __DIR__ . '/../layouts/footer.php'; ?>
+    <script src="<?= $baseUrl ?>/assets/js/app.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/app.js') ?>" defer></script>
     <script type="module" src="<?= $baseUrl ?>/assets/design/motion/motion.js"></script>
 </body>
 </html>

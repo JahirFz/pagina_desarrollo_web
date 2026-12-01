@@ -8,7 +8,8 @@ $baseUrl = htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crear cuenta | Papelería</title>
+    <link rel="icon" href="<?= $baseUrl ?>/assets/img/logo.svg" type="image/svg+xml">
+    <title>Crear cuenta | La Hoja en Blanco</title>
     <meta name="page-type" content="product">
     <meta name="site-kind" content="other">
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -14,7 +14,8 @@ $inicial = mb_strtoupper(mb_substr(trim((string) $usuario['nombre']), 0, 1, 'UTF
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Confirmar pedido | Papelería en línea</title>
+    <link rel="icon" href="<?= $baseUrl ?>/assets/img/logo.svg" type="image/svg+xml">
+    <title>Confirmar pedido | La Hoja en Blanco</title>
     <meta name="theme-color" content="#12306b">
     <meta name="page-type" content="product">
     <meta name="site-kind" content="other">
@@ -74,9 +75,8 @@ $inicial = mb_strtoupper(mb_substr(trim((string) $usuario['nombre']), 0, 1, 'UTF
                     </div>
                     <form method="post" action="<?= $baseUrl ?>/checkout/confirmar">
                         <input type="hidden" name="csrf_token" value="<?= Vista::e($csrfToken) ?>">
-                        <button type="submit" class="boton--grande btn btn--primary"<?= $error ? ' disabled' : '' ?>>Confirmar pedido</button>
+                        <button type="submit" class="btn btn--primary"<?= $error ? ' disabled' : '' ?>>Confirmar pedido</button>
                     </form>
-                    <p class="resumen__nota">El pago de esta versión es simulado; no se realizará ningún cargo real.</p>
                     <a class="resumen__seguir link" href="<?= $baseUrl ?>/carrito">Volver al carrito</a>
                 </aside>
             </div>

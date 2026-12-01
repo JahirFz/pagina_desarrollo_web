@@ -22,7 +22,7 @@ $existencias = (int) $producto['existencias'];
         <?php else: ?>
             <p class="stock">Disponible · <?= $existencias ?> en existencia</p>
         <?php endif; ?>
-        <form method="post" action="<?= $baseUrl ?>/carrito/agregar">
+        <form method="post" action="<?= $baseUrl ?>/carrito/agregar" data-agregar-carrito>
             <input type="hidden" name="csrf_token" value="<?= Vista::e($csrfToken) ?>">
             <input type="hidden" name="id_producto" value="<?= (int) $producto['id_producto'] ?>">
             <button type="submit" class="btn btn--primary">Agregar al carrito</button>

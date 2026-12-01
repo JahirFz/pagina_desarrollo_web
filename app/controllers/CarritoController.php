@@ -9,7 +9,7 @@ class CarritoController
     public function agregar(): void
     {
         if (!$this->csrfValido()) {
-            $this->redirigir('La solicitud no es válida.');
+            $this->responderAgregar(false, 'La solicitud no es válida.');
         }
 
         $id = filter_var(
@@ -18,7 +18,7 @@ class CarritoController
         );
 
         if (!$id || $id < 1) {
-            $this->redirigir('El producto indicado no es válido.');
+            $this->responderAgregar(false, 'El producto indicado no es válido.');
         }
 
         try {
@@ -31,20 +31,20 @@ class CarritoController
                 (int) $producto['categoria_activa'] !== 1 ||
                 (int) $producto['existencias'] < 1
             ) {
-                $this->redirigir('El producto no está disponible.');
+                $this->responderAgregar(false, 'El producto no está disponible.');
             }
 
             $cantidadActual = (int) ($_SESSION['carrito'][$id] ?? 0);
 
             if ($cantidadActual + 1 > (int) $producto['existencias']) {
-                $this->redirigir('No hay más existencias de ese producto.');
+                $this->responderAgregar(false, 'No hay más existencias de ese producto.');
             }
 
             $_SESSION['carrito'][$id] = $cantidadActual + 1;
-            $this->redirigir('Producto agregado al carrito.');
+            $this->responderAgregar(true, 'Producto agregado al carrito.');
         } catch (PDOException $e) {
             error_log($e->getMessage());
-            $this->redirigir('No se pudo agregar el producto.');
+            $this->responderAgregar(false, 'No se pudo agregar el producto.');
         }
     }
 
@@ -138,6 +138,27 @@ class CarritoController
         }
 
         $this->redirigir('Cantidad actualizada.');
+    }
+
+    /**
+     * Al agregar desde la tienda con JavaScript se responde JSON (la página no cambia);
+     * sin JavaScript se mantiene la redirección al carrito.
+     */
+    private function responderAgregar(bool $ok, string $mensaje): void
+    {
+        if (($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') !== 'fetch') {
+            $this->redirigir($mensaje);
+        }
+
+        http_response_code($ok ? 200 : 422);
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        echo json_encode([
+            'ok' => $ok,
+            'mensaje' => $mensaje,
+            'cantidad' => array_sum(array_map('intval', $_SESSION['carrito'] ?? [])),
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
     }
 
     private function csrfValido(): bool

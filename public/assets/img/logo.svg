@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="La Hoja en Blanco">
+  <!-- La Hoja en Blanco: una hoja con la esquina doblada y el primer trazo, sobre azul tinta -->
+  <rect width="40" height="40" rx="11" fill="#1a4be0"/>
+  <path d="M13 8h10.5L30 14.5V30a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z" fill="#ffffff"/>
+  <path d="M23.5 8v4.5a2 2 0 0 0 2 2H30z" fill="#b8c9ff"/>
+  <path d="M15.5 22.5h6.5" stroke="#1a4be0" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

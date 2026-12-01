@@ -34,8 +34,8 @@ class Vista
 
         return '<span class="' . self::e(trim('foto-producto foto-producto--vacia ' . $clase)) . '" role="img" aria-label="'
             . self::e($producto['nombre']) . ' (sin foto)">'
-            . '<svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
-            . '<rect x="11" y="6" width="28" height="36" rx="3"/><path d="M11 13h-3M11 21h-3M11 29h-3M11 37h-3M18 15h14M18 22h14M18 29h9"/></svg>'
-            . '</span>';
+            . '<span class="foto-producto__inicial" aria-hidden="true">'
+            . self::e(mb_strtoupper(mb_substr(trim((string) $producto['nombre']), 0, 1, 'UTF-8'), 'UTF-8'))
+            . '</span></span>';
     }
 }
